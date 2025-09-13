@@ -1,0 +1,117 @@
+{% extends "/template/base.html" %}
+{% block title %}Kanban de Chamados{% endblock %}
+{% block head %}
+{{ super() }}
+{% endblock %}
+
+{% block content %}
+<div class="p-6 mx-auto max-w-7xl">
+  <div class="flex items-center justify-between mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Kanban de Chamados</h1>
+    <div class="text-sm text-gray-500">
+      Total: {{ chamados|length }}
+    </div>
+  </div>
+
+  <!-- Board -->
+  <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+
+    <!-- Coluna: Criado -->
+    <section class="p-4 border border-gray-200 bg-gray-50 rounded-xl">
+      <header class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-semibold text-gray-700">Criado</h2>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">
+          {% set _ = namespace(count=0) %}
+          {% for c in chamados %}
+            {% if c.status in ["criado"] %}
+                {% set _.count = _.count + 1 %}
+            {% endif %}
+          {% endfor %}
+          {{ _.count }}
+        </span>
+      </header>
+
+      <div class="space-y-3">
+        {% set tem_criado = false %}
+        {% for chamado in chamados %}
+          {% if chamado.status in ["criado"] %}
+            {% set tem_criado = true %}
+            <article class="p-4 transition bg-white border border-gray-200 shadow-sm rounded-xl hover:shadow-md">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-semibold text-gray-800">{{ chamado.titulo }}</h3>
+                <span class="shrink-0 px-2 py-0.5 text-xs font-medium rounded-full bg-blue-100 text-blue-700">
+                  {{ chamado.status }}
+                </span>
+              </div>
+              <p class="mt-2 text-sm text-gray-600">{{ chamado.descricao }}</p>
+            </article>
+          {% endif %}
+        {% endfor %}  
+      </div>
+    </section>
+
+    <!-- Coluna: Atendimento -->
+    <section class="p-4 border border-gray-200 bg-gray-50 rounded-xl">
+      <header class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-semibold text-gray-700">Atendimento</h2>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-yellow-100 text-yellow-700">
+          {% set _a = namespace(count=0) %}
+          {% for c in chamados %}{% if c.status in ["atendimento"] %}{% set _a.count = _a.count + 1 %}{% endif %}{% endfor %}
+          {{ _a.count }}
+        </span>
+      </header>
+
+      <div class="space-y-3">
+        {% set tem_atendimento = false %}
+        {% for chamado in chamados %}
+          {% if chamado.status in ["atendimento"] %}
+            {% set tem_atendimento = true %}
+            <article class="p-4 transition bg-white border border-gray-200 shadow-sm rounded-xl hover:shadow-md">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-semibold text-gray-800">{{ chamado.titulo }}</h3>
+                <span class="shrink-0 px-2 py-0.5 text-xs font-medium rounded-full bg-yellow-100 text-yellow-700">
+                  {{ chamado.status }}
+                </span>
+              </div>
+              <p class="mt-2 text-sm text-gray-600">{{ chamado.descricao }}</p>
+            </article>
+          {% endif %}
+        {% endfor %}
+
+      </div>
+    </section>
+
+    <!-- Coluna: Fechado -->
+    <section class="p-4 border border-gray-200 bg-gray-50 rounded-xl">
+      <header class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-semibold text-gray-700">Fechado</h2>
+        <span class="text-xs px-2 py-0.5 rounded-full bg-green-100 text-green-700">
+          {% set _f = namespace(count=0) %}
+          {% for c in chamados %}{% if c.status in ["fechado"] %}{% set _f.count = _f.count + 1 %}{% endif %}{% endfor %}
+          {{ _f.count }}
+        </span>
+      </header>
+
+      <div class="space-y-3">
+        {% set tem_fechado = false %}
+        {% for chamado in chamados %}
+          {% if chamado.status in ["fechado"] %}
+            {% set tem_fechado = true %}
+            <article class="p-4 transition bg-white border border-gray-200 shadow-sm rounded-xl hover:shadow-md">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-semibold text-gray-800">{{ chamado.titulo }}</h3>
+                <span class="shrink-0 px-2 py-0.5 text-xs font-medium rounded-full bg-green-100 text-green-700">
+                  {{ chamado.status }}
+                </span>
+              </div>
+              <p class="mt-2 text-sm text-gray-600">{{ chamado.descricao }}</p>
+            </article>
+          {% endif %}
+        {% endfor %}
+
+      </div>
+    </section>
+
+  </div>
+</div>
+{% endblock %}
